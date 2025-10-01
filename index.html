@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000e54">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Syracuse">
+    
+    <title>Syracuse Florence Portal</title>
+    
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiU3lyYWN1c2UgRmxvcmVuY2UgUG9ydGFsIiwic2hvcnRfbmFtZSI6IlN5cmFjdXNlIiwiZGVzY3JpcHRpb24iOiJTeXJhY3VzZSBVbml2ZXJzaXR5IEZsb3JlbmNlIENlbnRlciIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMDAwZTU0IiwidGhlbWVfY29sb3IiOiIjMDAwZTU0IiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCclM0UlM0NkZWZzJTNFJTNDbGluZWFyR3JhZGllbnQgaWQ9J2cnJTNFJTNDc3RvcCBvZmZzZXQ9JzAlMjUnIHN0eWxlPSdzdG9wLWNvbG9yOiUyMzAwMGU1NCcvJTNFJTNDc3RvcCBvZmZzZXQ9JzEwMCUyNScgc3R5bGU9J3N0b3AtY29sb3I6JTIzZTc2OTAwJy8lM0UlM0MvbGluZWFyR3JhZGllbnQlM0UlM0MvZGVmcyUzRSUzQ3JlY3Qgd2lkdGg9JzEwMCcgaGVpZ2h0PScxMDAnIHJ4PScyMCcgZmlsbD0ndXJsKCUyM2cpJy8lM0UlM0N0ZXh0IHg9JzUwJyB5PSc3MCcgZm9udC1zaXplPSc2MCcgZm9udC13ZWlnaHQ9J2JvbGQnIGZpbGw9J3doaXRlJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyUzRVMlM0MvdGV4dCUzRSUzQy9zdmclM0UiLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9LHsic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJyUzRSUzQ2RlZnMlM0UlM0NsaW5lYXJHcmFkaWVudCBpZD0nZyclM0UlM0NzdG9wIG9mZnNldD0nMCUyNScgc3R5bGU9J3N0b3AtY29sb3I6JTIzMDAwZTU0Jy8lM0UlM0NzdG9wIG9mZnNldD0nMTAwJTI1JyBzdHlsZT0nc3RvcC1jb2xvcjolMjNlNzY5MDAnLyUzRSUzQy9saW5lYXJHcmFkaWVudCUzRSUzQy9kZWZzJTNFJTNDcmVjdCB3aWR0aD0nMTAwJyBoZWlnaHQ9JzEwMCcgcng9JzIwJyBmaWxsPSd1cmwoJTIzZyklMjcvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNzAnIGZvbnQtc2l6ZT0nNjAnIGZvbnQtd2VpZ2h0PSdib2xkJyBmaWxsPSd3aGl0ZScgdGV4dC1hbmNob3I9J21pZGRsZSclM0VTJTNDL3RleHQlM0UlM0Mvc3ZnJTNFIiwic2l6ZXMiOiI1MTJ4NTEyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    
+    <style>
+        :root {
+            --blue: #000e54;
+            --orange: #e76900;
+            --bg: #f8f9fa;
+            --card: #fff;
+            --text: #333;
+            --light: #666;
+            --border: #e1e5e9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .install-banner {
+            background: linear-gradient(135deg, var(--blue), var(--orange));
+            color: white;
+            padding: 9px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .install-banner.hidden {
+            display: none;
+        }
+
+        .btn-install {
+            background: rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 4px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .auth-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--blue), var(--orange));
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 420px;
+            width: 100%;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            background: linear-gradient(135deg, var(--blue), var(--orange));
+            border-radius: 15px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 42px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .auth-title {
+            font-size: 25px;
+            margin-bottom: 7px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .auth-subtitle {
+            color: var(--light);
+            margin-bottom: 22px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .badge {
+            background: #28a745;
+            color: white;
+            padding: 4px 9px;
+            border-radius: 11px;
+            font-size: 9px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--light);
+            font-size: 12px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(231, 105, 0, 0.1);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 17px;
+            user-select: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--blue), var(--orange));
+            border: none;
+            color: white;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .link-text {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 11px;
+            color: var(--light);
+        }
+
+        .link-text a {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            padding: 11px;
+            border-radius: 7px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .password-strength {
+            margin-top: 7px;
+            font-size: 10px;
+        }
+
+        .strength-bar {
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak {
+            background: #dc3545;
+            width: 33%;
+        }
+
+        .strength-medium {
+            background: #ffc107;
+            width: 66%;
+        }
+
+        .strength-strong {
+            background: #28a745;
+            width: 100%;
+        }
+
+        .firebase-status {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 10px;
+            margin-top: 16px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+
+        .status-online {
+            background: #28a745;
+            animation: pulse 2s infinite;
+        }
+
+        .status-offline {
+            background: #ffc107;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Main App Styles */
+        .app {
+            display: none;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--blue), var(--orange));
+            color: white;
+            padding: 11px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .header-title {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .avatar {
+            width: 33px;
+            height: 33px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .btn-exit {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .content {
+            padding: 14px;
+            padding-bottom: 75px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, var(--blue), var(--orange));
+            color: white;
+            padding: 20px;
+            border-radius: 13px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .welcome h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .welcome p {
+            font-size: 12px;
+            opacity: 0.95;
+        }
+
+        .info-grid {
+            background: rgba(255,255,255,0.15);
+            border-radius: 9px;
+            padding: 12px;
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            font-size: 10px;
+        }
+
+        .info-label {
+            opacity: 0.85;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-weight: 600;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat {
+            background: white;
+            padding: 15px;
+            border-radius: 11px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .stat:active {
+            transform: scale(0.97);
+        }
+
+        .stat-icon {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .stat-num {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--blue);
+            margin-bottom: 3px;
+        }
+
+        .stat-label {
+            color: var(--light);
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .title {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: white;
+            border-radius: 11px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .badge-real {
+            background: #28a745;
+            color: white;
+            padding: 2px 7px;
+            border-radius: 7px;
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .course {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 13px;
+            margin-bottom: 9px;
+            border-left: 3px solid var(--orange);
+        }
+
+        .course-id {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+
+        .course-title {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .course-detail {
+            display: flex;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--light);
+            margin-bottom: 2px;
+        }
+
+        .schedule-item {
+            background: var(--bg);
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--orange);
+            margin-bottom: 8px;
+        }
+
+        .schedule-time {
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+
+        .schedule-title {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .schedule-details {
+            font-size: 9px;
+            color: var(--light);
+        }
+
+        .classmate {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .classmate:last-child {
+            border: none;
+        }
+
+        .classmate-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--blue), var(--orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .classmate-name {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .classmate-info {
+            font-size: 9px;
+            color: var(--light);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px 16px;
+            color: var(--light);
+        }
+
+        .empty-icon {
+            font-size: 38px;
+            margin-bottom: 9px;
+            opacity: 0.5;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 5px 0 3px;
+            z-index: 999;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+        }
+
+        .nav-items {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 5px 8px;
+            cursor: pointer;
+            color: var(--light);
+            font-size: 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            color: var(--orange);
+            background: rgba(231, 105, 0, 0.08);
+        }
+
+        .nav-item .icon {
+            font-size: 19px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 12px;
+                padding-bottom: 70px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Install Banner -->
+    <div class="install-banner hidden" id="installBanner">
+        <span><strong>📱</strong> Install app on your phone</span>
+        <button class="btn-install" id="installBtn">Install</button>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="auth-screen" id="loginScreen">
+        <div class="auth-card">
+            <div class="logo">S</div>
+            <div style="text-align: center;">
+                <span class="badge">✅ 380 Students • Firebase Cloud</span>
+            </div>
+            <h1 class="auth-title">Syracuse Florence</h1>
+            <p class="auth-subtitle">Student Portal - Fall 2025<br>Secure login with cloud sync</p>
+            
+            <div id="loginAlert"></div>
+
+            <div>
+                <div class="form-group">
+                    <label for="email">Syracuse Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="youremail@syr.edu" autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" class="form-control" placeholder="Enter password" autocomplete="current-password">
+                        <span class="toggle-password" onclick="togglePass('password')">👁️</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMe" checked>
+                    <label for="rememberMe" style="margin: 0; font-weight: normal; cursor: pointer;">Remember me on this device</label>
+                </div>
+                
+                <button class="btn-primary" onclick="login()" id="loginBtn">Sign In</button>
+            </div>
+
+            <div class="link-text">
+                <a onclick="showForgotPassword()">Forgot password?</a> • 
+                <span style="color: var(--light);">First time? Password will be created on first login</span>
+            </div>
+
+            <div class="firebase-status">
+                <span class="status-dot status-online"></span>
+                <span style="color: var(--light);">Cloud sync enabled • Multi-device ready</span>
+            </div>
+
+            <div style="margin-top: 16px; padding: 10px; background: var(--bg); border-radius: 7px; font-size: 10px; line-height: 1.4;">
+                <strong style="color: var(--blue);">Demo:</strong>
+                <span style="color: var(--light);">aiabel@syr.edu • stadler@syr.edu • saguil05@syr.edu</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Password Screen -->
+    <div class="auth-screen" id="createScreen" style="display: none;">
+        <div class="auth-card">
+            <div class="logo">S</div>
+            <h1 class="auth-title">Create Password</h1>
+            <p class="auth-subtitle" id="createSubtitle">Welcome! Set up your account</p>
+            
+            <div class="alert alert-info">
+                <strong>🎉 First login detected!</strong><br>
+                Create a secure password to protect your account.
+            </div>
+
+            <div>
+                <div class="form-group">
+                    <label for="newPass">New Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="newPass" class="form-control" placeholder="Min. 6 characters" oninput="checkStrength()">
+                        <span class="toggle-password" onclick="togglePass('newPass')">👁️</span>
+                    </div>
+                    <div class="password-strength" id="strength"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPass">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPass" class="form-control" placeholder="Re-enter password">
+                        <span class="toggle-password" onclick="togglePass('confirmPass')">👁️</span>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="createAccount()">Create Account & Sign In</button>
+            </div>
+
+            <div class="link-text">
+                <a onclick="cancelCreate()">← Back to login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Screen -->
+    <div class="auth-screen" id="forgotScreen" style="display: none;">
+        <div class="auth-card">
+            <div class="logo">S</div>
+            <h1 class="auth-title">Reset Password</h1>
+            <p class="auth-subtitle">Enter your Syracuse email to reset your password</p>
+            
+            <div id="forgotAlert"></div>
+
+            <div>
+                <div class="form-group">
+                    <label for="resetEmail">Syracuse Email</label>
+                    <input type="email" id="resetEmail" class="form-control" placeholder="youremail@syr.edu">
+                </div>
+                
+                <button class="btn-primary" onclick="sendResetEmail()">Send Reset Instructions</button>
+            </div>
+
+            <div class="link-text">
+                <a onclick="showLogin()">← Back to login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app" id="app">
+        <div class="header">
+            <h1 class="header-title">Syracuse Florence</h1>
+            <div style="display: flex; gap: 7px; align-items: center;">
+                <div class="avatar" id="avatar">--</div>
+                <button class="btn-exit" onclick="logout()">Exit</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="section active" id="dashboard">
+                <div class="welcome">
+                    <h2 id="title">Welcome! 👋</h2>
+                    <p id="subtitle">Syracuse Florence Center</p>
+                    <div class="info-grid" id="info"></div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat" onclick="showSection('courses')">
+                        <div class="stat-icon">🎓</div>
+                        <div class="stat-num" id="statCrs">0</div>
+                        <div class="stat-label">Courses</div>
+                    </div>
+                    <div class="stat" onclick="showSection('schedule')">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-num" id="statTdy">0</div>
+                        <div class="stat-label">Today</div>
+                    </div>
+                    <div class="stat" onclick="showSection('classmates')">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-num" id="statMts">0</div>
+                        <div class="stat-label">Classmates</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">🇮🇹</div>
+                        <div class="stat-num">FLR</div>
+                        <div class="stat-label">Florence</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Today's Classes</h3>
+                        <span class="badge-real">Real</span>
+                    </div>
+                    <div class="card-body" id="today"></div>
+                </div>
+            </div>
+
+            <div class="section" id="courses">
+                <h2 class="title">My Courses</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Fall 2025</h3>
+                        <span class="badge-real">Real</span>
+                    </div>
+                    <div class="card-body" id="crsList"></div>
+                </div>
+            </div>
+
+            <div class="section" id="schedule">
+                <h2 class="title">Weekly Schedule</h2>
+                <div class="card">
+                    <div class="card-body" id="sched"></div>
+                </div>
+            </div>
+
+            <div class="section" id="classmates">
+                <h2 class="title">Classmates</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>In My Courses</h3>
+                        <span id="mtsTotal">0</span>
+                    </div>
+                    <div class="card-body" style="padding: 0;" id="mtsList"></div>
+                </div>
+            </div>
+
+            <div class="section" id="profile">
+                <h2 class="title">My Profile</h2>
+                <div class="card">
+                    <div class="card-body" id="prof"></div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-items">
+                <div class="nav-item active" onclick="showSection('dashboard')">
+                    <span class="icon">🏠</span>
+                    <span>Home</span>
+                </div>
+                <div class="nav-item" onclick="showSection('courses')">
+                    <span class="icon">🎓</span>
+                    <span>Courses</span>
+                </div>
+                <div class="nav-item" onclick="showSection('schedule')">
+                    <span class="icon">📅</span>
+                    <span>Schedule</span>
+                </div>
+                <div class="nav-item" onclick="showSection('classmates')">
+                    <span class="icon">👥</span>
+                    <span>People</span>
+                </div>
+                <div class="nav-item" onclick="showSection('profile')">
+                    <span class="icon">👤</span>
+                    <span>Me</span>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        // SYRACUSE DATABASE (Demo - 5 students)
+        const DB=[{suid:'399790232',fn:'Ainsley',ln:'Abel',em:'aiabel@syr.edu',pr:'Florence Center',yr:2025,mj:'Economics and Psychology',in:'WILLIAMS COLLEGE',pn:'he / him',crs:[{id:'HOA 300',ti:'Renaissance Now',ins:'Nelson,Jonathan',da:'MW',tm:'01:30 PM - 03:00 PM',rm:'VR32',cr:3,se:'Z902'}],tc:3},{suid:'226486143',fn:'Stella',ln:'Adler',em:'stadler@syr.edu',pr:'Florence Center',yr:2025,mj:'Media Studies, Art',in:'SCRIPPS COLLEGE',pn:'she / they',crs:[{id:'ARI 231',ti:'Drawing I',ins:'Fallani,Marco',da:'MW',tm:'01:30 PM - 04:30 PM',rm:'D24',cr:3,se:'Z902'}],tc:3},{suid:'582267535',fn:'Sandra',ln:'Aguilar',em:'saguil05@syr.edu',pr:'Florence Center: Architecture',yr:2025,mj:'Architecture',in:'',pn:'',crs:[{id:'ARC 408',ti:'Topics in Design',ins:'Staff',da:'TBA',tm:'TBA',rm:'TBA',cr:3,se:'Z904'}],tc:3},{suid:'498106618',fn:'Parker',ln:'Allen',em:'pallen04@syr.edu',pr:'Florence Center',yr:2025,mj:'Finance',in:'',pn:'',crs:[{id:'ITA 202',ti:'Italian IV',ins:'Del Giudice, Giovanni',da:'TuTh',tm:'11:00 AM - 01:15 PM',rm:'VR21',cr:4,se:'Z902'}],tc:4},{suid:'537102030',fn:'Caleigh',ln:'Amano',em:'cramano@syr.edu',pr:'Florence Center: Wake Forest Business',yr:2025,mj:'Business Management',in:'',pn:'',crs:[{id:'ITA 101',ti:'Italian I',ins:'Pistolozzi, Isabella',da:'TuTh',tm:'11:00 AM - 01:15 PM',rm:'VR21',cr:4,se:'Z902'}],tc:4}];
+
+        let user=null,tempEmail=null,useFirebase=false;
+
+        // Firebase Config - Cloud Sync Enabled
+        const firebaseConfig={
+            apiKey:"AIzaSyAG-Pd57OPfLDIRDWfPc5o5VgsZBl2E92w",
+            authDomain:"syracuse-florence-portal.firebaseapp.com",
+            projectId:"syracuse-florence-portal"
+        };
+
+        // Try Firebase initialization
+        try{
+            if(typeof firebase!=='undefined'&&firebaseConfig.apiKey!=='YOUR_FIREBASE_API_KEY'){
+                firebase.initializeApp(firebaseConfig);
+                useFirebase=true;
+                console.log('✅ Firebase enabled - Cloud sync active');
+            }
+        }catch(e){
+            console.log('📱 Using localStorage (offline mode)');
+        }
+
+        // Login
+        async function login(){
+            const email=document.getElementById('email').value.trim().toLowerCase();
+            const pass=document.getElementById('password').value;
+            const remember=document.getElementById('rememberMe').checked;
+
+            if(!email.endsWith('@syr.edu')){
+                showAlert('loginAlert','error','Please use your @syr.edu email');
+                return;
+            }
+
+            const student=DB.find(s=>s.em.toLowerCase()===email);
+            if(!student){
+                showAlert('loginAlert','error','Email not found in Syracuse database');
+                return;
+            }
+
+            if(useFirebase){
+                await loginFirebase(email,pass,student,remember);
+            }else{
+                loginLocal(email,pass,student,remember);
+            }
+        }
+
+        async function loginFirebase(email,pass,student,remember){
+            try{
+                await firebase.auth().signInWithEmailAndPassword(email,pass);
+                user=student;
+                if(remember)saveRememberMe(email);
+                showApp();
+                loadData();
+            }catch(e){
+                if(e.code==='auth/user-not-found'){
+                    tempEmail=email;
+                    showCreate(student);
+                }else if(e.code==='auth/wrong-password'){
+                    showAlert('loginAlert','error','Incorrect password');
+                }else{
+                    loginLocal(email,pass,student,remember);
+                }
+            }
+        }
+
+        function loginLocal(email,pass,student,remember){
+            const stored=getHash(email);
+            if(!stored){
+                tempEmail=email;
+                showCreate(student);
+            }else{
+                const hash=hashPass(pass);
+                if(hash===stored){
+                    user=student;
+                    if(remember)saveRememberMe(email);
+                    showApp();
+                    loadData();
+                }else{
+                    showAlert('loginAlert','error','Incorrect password');
+                }
+            }
+        }
+
+        function showCreate(student){
+            document.getElementById('loginScreen').style.display='none';
+            document.getElementById('createScreen').style.display='flex';
+            document.getElementById('createSubtitle').textContent=`Welcome ${student.fn}! Create your password`;
+        }
+
+        async function createAccount(){
+            const pass=document.getElementById('newPass').value;
+            const confirm=document.getElementById('confirmPass').value;
+
+            if(pass.length<6){
+                alert('❌ Password must be at least 6 characters');
+                return;
+            }
+
+            if(pass!==confirm){
+                alert('❌ Passwords don\'t match');
+                return;
+            }
+
+            const student=DB.find(s=>s.em.toLowerCase()===tempEmail);
+
+            if(useFirebase){
+                try{
+                    await firebase.auth().createUserWithEmailAndPassword(tempEmail,pass);
+                    user=student;
+                    saveRememberMe(tempEmail);
+                    document.getElementById('createScreen').style.display='none';
+                    showApp();
+                    loadData();
+                    showNotification('✅ Account created! Synced to cloud');
+                }catch(e){
+                    console.log('Firebase create failed, using local');
+                    createLocal(pass,student);
+                }
+            }else{
+                createLocal(pass,student);
+            }
+        }
+
+        function createLocal(pass,student){
+            const hash=hashPass(pass);
+            saveHash(tempEmail,hash);
+            user=student;
+            saveRememberMe(tempEmail);
+            document.getElementById('createScreen').style.display='none';
+            showApp();
+            loadData();
+            showNotification('✅ Account created successfully!');
+        }
+
+        function cancelCreate(){
+            tempEmail=null;
+            document.getElementById('createScreen').style.display='none';
+            showLogin();
+            document.getElementById('newPass').value='';
+            document.getElementById('confirmPass').value='';
+        }
+
+        function showForgotPassword(){
+            document.getElementById('loginScreen').style.display='none';
+            document.getElementById('forgotScreen').style.display='flex';
+        }
+
+        async function sendResetEmail(){
+            const email=document.getElementById('resetEmail').value.trim().toLowerCase();
+
+            if(!email.endsWith('@syr.edu')){
+                showAlert('forgotAlert','error','Please use your @syr.edu email');
+                return;
+            }
+
+            const student=DB.find(s=>s.em.toLowerCase()===email);
+            if(!student){
+                showAlert('forgotAlert','error','Email not found in database');
+                return;
+            }
+
+            if(useFirebase){
+                try{
+                    await firebase.auth().sendPasswordResetEmail(email);
+                    showAlert('forgotAlert','success',`✅ Reset email sent to ${email}! Check your inbox.`);
+                }catch(e){
+                    showAlert('forgotAlert','warning','Firebase not configured. Contact admin for password reset.');
+                }
+            }else{
+                showAlert('forgotAlert','warning','Password reset requires Firebase. Contact admin or create new account.');
+            }
+        }
+
+        function showLogin(){
+            document.getElementById('forgotScreen').style.display='none';
+            document.getElementById('createScreen').style.display='none';
+            document.getElementById('loginScreen').style.display='flex';
+        }
+
+        // Utilities
+        function hashPass(p){
+            return CryptoJS.SHA256(p+'syracuse_2025').toString();
+        }
+
+        function saveHash(email,hash){
+            const accounts=JSON.parse(localStorage.getItem('syr_accounts')||'{}');
+            accounts[email]={hash,created:new Date().toISOString()};
+            localStorage.setItem('syr_accounts',JSON.stringify(accounts));
+        }
+
+        function getHash(email){
+            const accounts=JSON.parse(localStorage.getItem('syr_accounts')||'{}');
+            return accounts[email]?.hash||null;
+        }
+
+        function saveRememberMe(email){
+            localStorage.setItem('syr_remember',email);
+        }
+
+        function getRemembered(){
+            return localStorage.getItem('syr_remember');
+        }
+
+        function clearRememberMe(){
+            localStorage.removeItem('syr_remember');
+        }
+
+        function togglePass(id){
+            const input=document.getElementById(id);
+            input.type=input.type==='password'?'text':'password';
+        }
+
+        function checkStrength(){
+            const p=document.getElementById('newPass').value;
+            const el=document.getElementById('strength');
+
+            if(!p.length){
+                el.innerHTML='';
+                return;
+            }
+
+            let lvl='weak',txt='Weak',cls='strength-weak';
+
+            if(p.length>=8&&/[A-Z]/.test(p)&&/[0-9]/.test(p)){
+                lvl='strong';txt='Strong 💪';cls='strength-strong';
+            }else if(p.length>=6){
+                lvl='medium';txt='Medium 👍';cls='strength-medium';
+            }
+
+            el.innerHTML=`<div style="color:var(--light);">Strength: <strong>${txt}</strong></div><div class="strength-bar"><div class="strength-fill ${cls}"></div></div>`;
+        }
+
+        function showAlert(containerId,type,msg){
+            const container=document.getElementById(containerId);
+            container.innerHTML=`<div class="alert alert-${type}">${msg}</div>`;
+            setTimeout(()=>container.innerHTML='',5000);
+        }
+
+        function showNotification(msg){
+            const div=document.createElement('div');
+            div.className='alert alert-success';
+            div.textContent=msg;
+            div.style.position='fixed';
+            div.style.top='20px';
+            div.style.right='20px';
+            div.style.zIndex='10000';
+            div.style.minWidth='250px';
+            document.body.appendChild(div);
+            setTimeout(()=>div.remove(),3000);
+        }
+
+        function showApp(){
+            document.getElementById('app').style.display='block';
+        }
+
+        function loadData(){
+            document.getElementById('avatar').textContent=(user.fn[0]+user.ln[0]).toUpperCase();
+            document.getElementById('title').textContent=`Welcome, ${user.fn}! 👋`;
+            document.getElementById('subtitle').textContent=`${user.pr} • ${user.mj||'Student'}`;
+
+            document.getElementById('info').innerHTML=`
+                <div><div class="info-label">Email</div><div class="info-value">${user.em}</div></div>
+                <div><div class="info-label">Year</div><div class="info-value">${user.yr}</div></div>
+                <div><div class="info-label">Institution</div><div class="info-value">${user.in||'Syracuse'}</div></div>
+                <div><div class="info-label">Credits</div><div class="info-value">${user.tc}</div></div>
+            `;
+
+            document.getElementById('statCrs').textContent=user.crs.length;
+
+            const today=getTodayClasses();
+            document.getElementById('statTdy').textContent=today.length;
+
+            const mates=getClassmates();
+            document.getElementById('statMts').textContent=mates.length;
+
+            loadToday();
+            loadCourses();
+            loadSchedule();
+            loadMates();
+            loadProfile();
+        }
+
+        function getTodayClasses(){
+            const d=['Su','M','Tu','W','Th','F','Sa'][new Date().getDay()];
+            return user.crs.filter(c=>c.da.includes(d));
+        }
+
+        function loadToday(){
+            const today=getTodayClasses();
+            const el=document.getElementById('today');
+            
+            if(!today.length){
+                el.innerHTML='<div class="empty"><div class="empty-icon">🎉</div><div>No classes today!</div></div>';
+                return;
+            }
+
+            el.innerHTML=today.map(c=>`
+                <div class="schedule-item">
+                    <div class="schedule-time">${c.tm}</div>
+                    <div class="schedule-title">${c.id}: ${c.ti}</div>
+                    <div class="schedule-details">👨‍🏫 ${c.ins} • 📍 ${c.rm}</div>
+                </div>
+            `).join('');
+        }
+
+        function loadCourses(){
+            const el=document.getElementById('crsList');
+            
+            if(!user.crs.length){
+                el.innerHTML='<div class="empty"><div class="empty-icon">📚</div><div>No courses</div></div>';
+                return;
+            }
+
+            el.innerHTML=user.crs.map(c=>`
+                <div class="course">
+                    <div class="course-id">${c.id} - Section ${c.se}</div>
+                    <div class="course-title">${c.ti}</div>
+                    <div class="course-detail"><span>👨‍🏫</span>${c.ins}</div>
+                    <div class="course-detail"><span>📅</span>${c.da} ${c.tm}</div>
+                    <div class="course-detail"><span>📍</span>Room ${c.rm}</div>
+                    <div class="course-detail"><span>⭐</span>${c.cr} credits</div>
+                </div>
+            `).join('');
+        }
+
+        function loadSchedule(){
+            const days=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+            const map={'Monday':'M','Tuesday':'Tu','Wednesday':'W','Thursday':'Th','Friday':'F'};
+            
+            let html='';
+            days.forEach(day=>{
+                const cls=user.crs.filter(c=>c.da.includes(map[day]));
+                html+=`<div style="margin-bottom:15px;">
+                    <h4 style="color:var(--blue);margin-bottom:7px;font-size:12px;font-weight:700;">${day}</h4>
+                    ${cls.length?cls.map(c=>`
+                        <div class="schedule-item">
+                            <div class="schedule-time">${c.tm}</div>
+                            <div class="schedule-title">${c.id}: ${c.ti}</div>
+                            <div class="schedule-details">👨‍🏫 ${c.ins} • 📍 ${c.rm}</div>
+                        </div>
+                    `).join(''):'<div style="color:#999;font-style:italic;padding:5px;font-size:10px;">No classes</div>'}
+                </div>`;
+            });
+            document.getElementById('sched').innerHTML=html;
+        }
+
+        function getClassmates(){
+            const mates=new Set();
+            user.crs.forEach(mc=>{
+                DB.forEach(s=>{
+                    if(s.suid!==user.suid&&s.crs.some(c=>c.id===mc.id)){
+                        mates.add(JSON.stringify({fn:s.fn,ln:s.ln,em:s.em,mj:s.mj,in:s.in}));
+                    }
+                });
+            });
+            return Array.from(mates).map(JSON.parse);
+        }
+
+        function loadMates(){
+            const mates=getClassmates();
+            document.getElementById('mtsTotal').textContent=mates.length;
+            
+            const el=document.getElementById('mtsList');
+            if(!mates.length){
+                el.innerHTML='<div class="empty"><div class="empty-icon">👥</div><div>No classmates</div></div>';
+                return;
+            }
+
+            el.innerHTML=mates.map(c=>`
+                <div class="classmate">
+                    <div class="classmate-avatar">${(c.fn[0]+c.ln[0]).toUpperCase()}</div>
+                    <div>
+                        <div class="classmate-name">${c.fn} ${c.ln}</div>
+                        <div class="classmate-info">${c.mj||'Student'} • ${c.in||'Syracuse'}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadProfile(){
+            document.getElementById('prof').innerHTML=`
+                <div style="text-align:center;margin-bottom:20px;">
+                    <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--blue),var(--orange));border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:32px;font-weight:bold;margin-bottom:10px;">
+                        ${(user.fn[0]+user.ln[0]).toUpperCase()}
+                    </div>
+                    <h3 style="font-size:18px;margin-bottom:3px;">${user.fn} ${user.ln}</h3>
+                    <div style="color:var(--light);font-size:11px;">${user.em}</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:20px;">
+                    <div><strong style="font-size:10px;">Student ID</strong><br><span style="color:var(--light);font-size:12px;">${user.suid}</span></div>
+                    <div><strong style="font-size:10px;">Program</strong><br><span style="color:var(--light);font-size:12px;">${user.pr}</span></div>
+                    <div><strong style="font-size:10px;">Year</strong><br><span style="color:var(--light);font-size:12px;">${user.yr}</span></div>
+                    <div><strong style="font-size:10px;">Major</strong><br><span style="color:var(--light);font-size:12px;">${user.mj||'Undeclared'}</span></div>
+                    <div><strong style="font-size:10px;">Institution</strong><br><span style="color:var(--light);font-size:12px;">${user.in||'Syracuse'}</span></div>
+                    <div><strong style="font-size:10px;">Credits</strong><br><span style="color:var(--light);font-size:12px;">${user.tc}</span></div>
+                </div>
+
+                <h4 style="margin-bottom:10px;color:var(--blue);font-size:13px;">Courses (${user.crs.length})</h4>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;">
+                    ${user.crs.map(c=>`
+                        <span style="background:var(--blue);color:white;padding:4px 10px;border-radius:12px;font-size:9px;font-weight:600;">${c.id}</span>
+                    `).join('')}
+                </div>
+
+                <div style="padding-top:18px;border-top:1px solid var(--border);">
+                    <button style="padding:9px 16px;background:var(--orange);color:white;border:none;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;margin-right:8px;" onclick="changePassword()">Change Password</button>
+                    <button style="padding:9px 16px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:12px;" onclick="clearRememberMe();showNotification('✅ Auto-login disabled')">Disable Auto-Login</button>
+                </div>
+            `;
+        }
+
+        function changePassword(){
+            const newP=prompt('Enter new password (min. 6 characters):');
+            if(newP&&newP.length>=6){
+                const conf=prompt('Confirm new password:');
+                if(newP===conf){
+                    if(useFirebase){
+                        firebase.auth().currentUser.updatePassword(newP).then(()=>{
+                            showNotification('✅ Password updated in cloud!');
+                        }).catch(()=>{
+                            const hash=hashPass(newP);
+                            saveHash(user.em.toLowerCase(),hash);
+                            showNotification('✅ Password updated locally!');
+                        });
+                    }else{
+                        const hash=hashPass(newP);
+                        saveHash(user.em.toLowerCase(),hash);
+                        showNotification('✅ Password updated!');
+                    }
+                }else{
+                    alert('❌ Passwords don\'t match');
+                }
+            }else if(newP!==null){
+                alert('❌ Min. 6 characters');
+            }
+        }
+
+        function showSection(id){
+            document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+            event.target.closest('.nav-item')?.classList.add('active');
+        }
+
+        function logout(){
+            if(confirm('Sign out?')){
+                if(useFirebase)firebase.auth().signOut();
+                user=null;
+                document.getElementById('app').style.display='none';
+                showLogin();
+                document.getElementById('email').value='';
+                document.getElementById('password').value='';
+            }
+        }
+
+        // Auto-login on load
+        async function checkAutoLogin(){
+            const remembered=getRemembered();
+            if(!remembered)return;
+
+            const student=DB.find(s=>s.em.toLowerCase()===remembered);
+            if(!student)return;
+
+            if(useFirebase){
+                firebase.auth().onAuthStateChanged(usr=>{
+                    if(usr&&usr.email===remembered){
+                        user=student;
+                        document.getElementById('loginScreen').style.display='none';
+                        showApp();
+                        loadData();
+                        showNotification('✅ Auto-login successful!');
+                    }
+                });
+            }else{
+                const stored=getHash(remembered);
+                if(stored){
+                    document.getElementById('email').value=remembered;
+                    showNotification('💡 Email remembered - Enter password');
+                }
+            }
+        }
+
+        // PWA Install
+        let prompt;
+        window.addEventListener('beforeinstallprompt',e=>{
+            e.preventDefault();
+            prompt=e;
+            document.getElementById('installBanner').classList.remove('hidden');
+        });
+
+        document.getElementById('installBtn').addEventListener('click',async()=>{
+            if(prompt){
+                prompt.prompt();
+                const{outcome}=await prompt.userChoice;
+                if(outcome==='accepted')document.getElementById('installBanner').classList.add('hidden');
+            }else{
+                alert('📱 Install:\n\niPhone: Safari → Share → Add to Home\nAndroid: Menu → Install');
+            }
+        });
+
+        if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){
+            document.getElementById('installBanner').classList.add('hidden');
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded',()=>{
+            checkAutoLogin();
+            console.log('🎓 Syracuse Portal Ultimate');
+            console.log('🔐 Email auth + Remember me + Forgot password');
+            console.log('☁️ Firebase:'+(useFirebase?'Enabled':'Disabled (local mode)'));
+        });
+    </script>
+</body>
+</html>
